@@ -16,7 +16,7 @@ export default function About() {
           {/* Left Column: Visual / Portrait representation */}
           <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-neutral-950 border border-white/10 shadow-2xl group">
             <img
-              src="/public/assets/aistudio/image_1_d15bdc06.png"
+              src="/assets/profile/sujal.png"
               alt="Sujal Soni - designxsujal"
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />

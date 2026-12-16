@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { PORTFOLIO_PROJECTS, Project } from '../data/portfolioData';
-import { Play, ArrowUpRight, Film, Sparkles, Layers, Globe, Image as ImageIcon } from 'lucide-react';
+import { Play, Sparkles, Layers, Globe, Image as ImageIcon } from 'lucide-react';
 import VideoPlayerModal from './VideoPlayerModal';
 
 export default function PortfolioGallery() {
@@ -16,14 +16,25 @@ export default function PortfolioGallery() {
     'Website Development',
   ];
 
+  const sortedProjects = useMemo(
+    () => [...PORTFOLIO_PROJECTS].sort((a, b) => a.order - b.order),
+    []
+  );
+
+  const playableProjects = useMemo(
+    () => sortedProjects.filter((p) => p.mediaType !== 'website'),
+    [sortedProjects]
+  );
+
   const filteredProjects =
     selectedCategory === 'All'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
+      ? sortedProjects
+      : sortedProjects.filter((p) => p.category === selectedCategory);
 
   const handleProjectClick = (project: Project) => {
-    if (project.mediaType === 'website' && project.externalUrl) {
-      window.open(project.externalUrl, '_blank');
+    const targetUrl = project.websiteUrl || project.externalUrl;
+    if (project.mediaType === 'website' && targetUrl) {
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
       return;
     }
     setActiveProject(project);
@@ -70,7 +81,9 @@ export default function PortfolioGallery() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project, idx) => {
             const isWebsite = project.mediaType === 'website';
+            const isVideoOrReel = project.mediaType === 'video' || project.mediaType === 'reel';
             const isFeaturedLarge = idx === 0 || idx === 3;
+            const hasWebsiteScreenshot = isWebsite && Boolean(project.thumbnailUrl);
 
             return (
               <div
@@ -80,26 +93,21 @@ export default function PortfolioGallery() {
                   isFeaturedLarge && !isWebsite ? 'md:col-span-2 lg:col-span-2 aspect-[16/10]' : 'aspect-[4/5]'
                 }`}
               >
-                {isWebsite ? (
-                  /* Option 2 Fallback: Clean minimal black-and-white cover containing ONLY the website's actual name */
+                {isWebsite && !hasWebsiteScreenshot ? (
+                  /* Clean minimal black-and-white fallback cover containing ONLY the website's actual name */
                   <div className="absolute inset-0 w-full h-full bg-neutral-950 flex flex-col items-center justify-center p-8 text-center border border-white/10 group-hover:bg-neutral-900 transition-colors">
                     <Globe className="w-10 h-10 text-neutral-400 mb-4 stroke-[1.5]" />
-                    <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 mb-2">
-                      Website Development
-                    </span>
-                    <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
+                    <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-neutral-400 font-mono tracking-wider">
-                      CLICK TO OPEN LIVE SITE ↗
-                    </p>
                   </div>
                 ) : (
-                  /* Standard Image / Video / Gallery Cover */
+                  /* Real Image / Video / Gallery / Website Screenshot Cover */
                   <div className="absolute inset-0 w-full h-full overflow-hidden">
                     <img
                       src={project.thumbnailUrl}
                       alt={project.title}
+                      loading="lazy"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
@@ -118,8 +126,8 @@ export default function PortfolioGallery() {
                   )}
                 </div>
 
-                {/* Bottom Content (for non-website items) */}
-                {!isWebsite && (
+                {/* Bottom Content (for non-website items or websites with real screenshots) */}
+                {(!isWebsite || hasWebsiteScreenshot) && (
                   <div className="relative z-10 p-6 md:p-8 flex flex-col justify-end pointer-events-none">
                     <div className="flex items-center justify-between gap-4">
                       <div>
@@ -131,7 +139,7 @@ export default function PortfolioGallery() {
                         </p>
                       </div>
                       <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300 shrink-0">
-                        {project.mediaType === 'video' ? (
+                        {isVideoOrReel ? (
                           <Play className="w-5 h-5 fill-current" />
                         ) : project.mediaType === 'gallery' ? (
                           <Layers className="w-5 h-5" />
@@ -153,7 +161,7 @@ export default function PortfolioGallery() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         initialProject={activeProject}
-        allProjects={PORTFOLIO_PROJECTS.filter((p) => p.mediaType !== 'website')}
+        allProjects={playableProjects}
       />
     </section>
   );

@@ -7,7 +7,7 @@ export default function Hero() {
       {/* Cinematic Background with Abstract Smoke Image & Gradients */}
       <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
         <img
-          src="/src/assets/images/hero_smoke_abstract_1797349336593.jpg"
+          src="/assets/thumbnails/hero-smoke.jpg"
           alt="Abstract Smoke Visual"
           className="w-full h-full object-cover scale-105 animate-pulse duration-[10000ms]"
         />
