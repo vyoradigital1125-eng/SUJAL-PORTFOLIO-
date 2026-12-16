@@ -12,21 +12,21 @@ export default function About() {
     'AI Agent Development',
   ];
 
-  const focusRows = [
+  const experienceRows = [
     {
-      role: 'Video Editor & Motion',
-      partner: 'Crazy Cheesy Cafe · Brands',
-      scope: 'Reels & Campaigns',
+      role: 'Creative Designer & Video Editor',
+      partner: 'Advance Dental Export',
+      duration: '4+ Months',
     },
     {
-      role: 'UI/UX & Graphic Designer',
-      partner: 'GrowVentur · Khadke & Co.',
-      scope: 'Visual Identity & Posts',
+      role: 'Freelance Creative & AI Developer',
+      partner: 'Mumbai & Remote Clients',
+      duration: '8+ Months',
     },
     {
-      role: 'AI & Web Developer',
+      role: 'Web & AI Agent Projects',
       partner: 'Marco AI · F-Solution',
-      scope: 'Websites & AI Agents',
+      duration: 'Ongoing',
     },
   ];
 
@@ -34,7 +34,7 @@ export default function About() {
     <section id="about" className="py-24 md:py-28 bg-black border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          {/* Left Column: Meet Sujal, Bio, Skill Tags & Focus Table (matching reference 00:12-00:13) */}
+          {/* Left Column: Meet Sujal, Bio, Skill Tags & Experience Table */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -47,11 +47,11 @@ export default function About() {
             </h2>
 
             <p className="text-neutral-300 text-sm sm:text-base font-normal leading-relaxed mb-4">
-              I&apos;m a multidisciplinary creative professional working across video editing, UI/UX design, graphic design and AI-powered development.
+              I have 4+ months of professional experience at <span className="text-white font-medium">Advance Dental Export</span>, working on creative design, video editing, motion graphics, and digital content production, alongside 8+ months of freelancing experience collaborating with multiple companies and clients across Mumbai and other locations.
             </p>
 
             <p className="text-neutral-400 text-sm sm:text-base font-normal leading-relaxed mb-8">
-              I enjoy transforming ideas into meaningful visual experiences, creating engaging videos, designing digital interfaces, building websites using AI-powered tools, and developing AI agents that make digital workflows smarter.
+              Through real-world projects and client collaborations, I specialize in video editing, UI/UX design, graphic design, AI-powered website development, and AI agent development—continuously exploring new technologies to turn ideas into impactful digital experiences.
             </p>
 
             {/* Compact Monochrome Discipline Tags */}
@@ -66,16 +66,16 @@ export default function About() {
               ))}
             </div>
 
-            {/* Clean 3-Column Experience / Discipline Table matching reference (00:13) */}
+            {/* Clean 3-Column Experience Table matching reference (00:13) */}
             <div className="divide-y divide-white/10 pt-2">
-              {focusRows.map((row) => (
+              {experienceRows.map((row) => (
                 <div
                   key={row.role}
                   className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 text-xs sm:text-sm items-center"
                 >
                   <span className="text-neutral-200 font-medium">{row.role}</span>
                   <span className="text-neutral-400 sm:text-center">{row.partner}</span>
-                  <span className="text-neutral-500 sm:text-right">{row.scope}</span>
+                  <span className="text-neutral-500 sm:text-right font-mono tabular-nums">{row.duration}</span>
                 </div>
               ))}
             </div>
