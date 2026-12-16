@@ -1,67 +1,111 @@
 import React from 'react';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export default function About() {
-  const highlights = [
-    'Multidisciplinary Video & Motion Specialist',
-    'UI/UX Interface & Brand Graphic Designer',
-    'AI-Powered Web & Agent Developer',
-    'End-to-End Creative Direction',
+  const skills = [
+    'Video Editing',
+    'Motion Graphics',
+    'AI Video Creation',
+    'UI/UX Design',
+    'Graphic Design',
+    'AI Website Development',
+    'AI Agent Development',
+  ];
+
+  const focusRows = [
+    {
+      role: 'Video Editor & Motion',
+      partner: 'Crazy Cheesy Cafe · Brands',
+      scope: 'Reels & Campaigns',
+    },
+    {
+      role: 'UI/UX & Graphic Designer',
+      partner: 'GrowVentur · Khadke & Co.',
+      scope: 'Visual Identity & Posts',
+    },
+    {
+      role: 'AI & Web Developer',
+      partner: 'Marco AI · F-Solution',
+      scope: 'Websites & AI Agents',
+    },
   ];
 
   return (
-    <section id="about" className="py-28 bg-black border-t border-white/10">
+    <section id="about" className="py-24 md:py-28 bg-black border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column: Visual / Portrait representation */}
-          <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-neutral-950 border border-white/10 shadow-2xl group">
-            <img
-              src="/assets/profile/sujal.png"
-              alt="Sujal Soni - designxsujal"
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-            <div className="absolute bottom-8 left-8 right-8">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-                PORTFOLIO FOUNDER
-              </span>
-              <h3 className="text-3xl font-bold text-white mt-1">Sujal Soni</h3>
-              <p className="text-sm text-neutral-300 font-light mt-1">
-                designxsujal
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: Editorial Text */}
-          <div className="flex flex-col justify-center">
-            <div className="flex items-center gap-2 text-neutral-400 mb-4 font-mono text-xs uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>About Me</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-8">
-              Meet <span className="font-light italic text-neutral-400">Sujal.</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+          {/* Left Column: Meet Sujal, Bio, Skill Tags & Focus Table (matching reference 00:12-00:13) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col justify-center"
+          >
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-white mb-6">
+              Meet Sujal.
             </h2>
 
-            <p className="text-neutral-300 text-base md:text-lg font-light leading-relaxed mb-6">
-              I'm a multidisciplinary creative professional working across video editing, UI/UX design, graphic design and AI-powered development.
+            <p className="text-neutral-300 text-sm sm:text-base font-normal leading-relaxed mb-4">
+              I&apos;m a multidisciplinary creative professional working across video editing, UI/UX design, graphic design and AI-powered development.
             </p>
 
-            <p className="text-neutral-400 text-sm md:text-base font-light leading-relaxed mb-8">
-              I enjoy transforming ideas into meaningful visual experiences, creating engaging videos, designing digital interfaces, building websites using AI-powered tools, and developing AI agents that make digital workflows smarter. My approach combines creativity, technology and problem-solving to deliver complete digital experiences.
+            <p className="text-neutral-400 text-sm sm:text-base font-normal leading-relaxed mb-8">
+              I enjoy transforming ideas into meaningful visual experiences, creating engaging videos, designing digital interfaces, building websites using AI-powered tools, and developing AI agents that make digital workflows smarter.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/10">
-              {highlights.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0" />
-                  <span className="text-xs text-neutral-300 font-medium tracking-wide">
-                    {item}
-                  </span>
+            {/* Compact Monochrome Discipline Tags */}
+            <div className="flex flex-wrap gap-2 pb-8 border-b border-white/10">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3 py-1.5 rounded-md bg-white/[0.04] border border-white/10 text-xs text-neutral-300 font-normal"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            {/* Clean 3-Column Experience / Discipline Table matching reference (00:13) */}
+            <div className="divide-y divide-white/10 pt-2">
+              {focusRows.map((row) => (
+                <div
+                  key={row.role}
+                  className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 text-xs sm:text-sm items-center"
+                >
+                  <span className="text-neutral-200 font-medium">{row.role}</span>
+                  <span className="text-neutral-400 sm:text-center">{row.partner}</span>
+                  <span className="text-neutral-500 sm:text-right">{row.scope}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
+
+          {/* Right Column: Large Actual Profile Photograph matching reference */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative rounded-xl overflow-hidden aspect-[4/4.6] lg:aspect-auto lg:min-h-[540px] bg-neutral-950 border border-white/10 group"
+          >
+            <img
+              src="/assets/profile/sujal.png"
+              alt="Sujal Soni - designxsujal"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-[0.18em] text-neutral-400">
+                  designxsujal
+                </p>
+                <p className="text-xl font-medium text-white mt-0.5">Sujal Soni</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

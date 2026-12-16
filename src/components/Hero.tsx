@@ -1,67 +1,106 @@
 import React from 'react';
-import { ArrowDown, Play, Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
+import SmokeBackground from './SmokeBackground';
+import { scrollToSection } from '../utils/scroll';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden pt-24 pb-16">
-      {/* Cinematic Background with Abstract Smoke Image & Gradients */}
-      <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
-        <img
-          src="/assets/thumbnails/hero-smoke.jpg"
-          alt="Abstract Smoke Visual"
-          className="w-full h-full object-cover scale-105 animate-pulse duration-[10000ms]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
-      </div>
+    <section
+      id="home"
+      className="relative min-h-screen flex flex-col justify-between bg-black overflow-hidden pt-28 pb-10"
+    >
+      {/* Continuous Luminous Monochrome Flowing Smoke */}
+      <SmokeBackground variant="hero" />
 
-      {/* Grid overlay for editorial look */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-center md:text-left flex flex-col items-center md:items-start justify-center">
-        {/* Sub-badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-md mb-8">
-          <Sparkles className="w-3.5 h-3.5 text-neutral-300" />
-          <span className="text-xs font-mono tracking-widest text-neutral-300 uppercase">
-            Video Editor · UI/UX & Graphic Designer · AI Developer
+      {/* Main Centered Hero Composition */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto px-6 md:px-12 text-center py-12">
+        {/* Minimal Kicker Tag matching reference video */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md mb-8"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-white/80" aria-hidden="true" />
+          <span className="text-xs font-medium tracking-wide text-neutral-300">
+            Video Editor · UI/UX &amp; Graphic Designer · AI Developer
           </span>
-        </div>
+        </motion.div>
 
-        {/* Main Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white max-w-5xl leading-[1.08] mb-8">
-          Turning Creative Ideas Into <span className="text-neutral-400 font-light italic">Digital Experiences.</span>
-        </h1>
+        {/* Large Centered Headline matching reference typography */}
+        <motion.h1
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-medium tracking-[-0.03em] text-neutral-100 leading-[1.06] mb-7 text-balance"
+        >
+          Turning Creative Ideas Into{' '}
+          <span className="text-neutral-400">Digital Experiences.</span>
+        </motion.h1>
 
         {/* Supporting description */}
-        <p className="text-lg md:text-xl text-neutral-400 max-w-2xl font-light leading-relaxed mb-12">
-          Video editing, visual design and AI-powered development — bringing ideas to life through creativity and technology.
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="text-sm sm:text-base md:text-lg text-neutral-400 max-w-xl font-normal leading-relaxed mb-10"
+        >
+          Combining video editing, visual design and AI-powered development to transform ideas into meaningful digital experiences.
+        </motion.p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        {/* Sleek Rectangular CTA Buttons matching reference video */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto"
+        >
           <a
             href="#work"
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-neutral-200 transition-all duration-300 shadow-xl group"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('work');
+            }}
+            className="w-full sm:w-auto px-6 py-3 rounded-lg border border-white/25 bg-neutral-900/90 text-white font-medium text-xs sm:text-sm tracking-wide hover:bg-white hover:text-black transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] whitespace-nowrap shrink-0 text-center"
           >
-            <span>EXPLORE MY WORK</span>
-            <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+            EXPLORE MY WORK
           </a>
           <a
             href="#contact"
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-white font-semibold hover:bg-white/10 transition-all duration-300"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('contact');
+            }}
+            className="w-full sm:w-auto px-6 py-3 rounded-lg border border-white/15 bg-black/60 backdrop-blur-md text-neutral-200 font-medium text-xs sm:text-sm tracking-wide hover:border-white/40 hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 text-center"
           >
-            <span>LET'S CONNECT</span>
+            LET&apos;S CONNECT
           </a>
-        </div>
-
-        {/* Floating Scroll Indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
-          <span className="text-[10px] uppercase tracking-widest text-neutral-400 font-mono">Scroll</span>
-          <div className="w-4 h-8 rounded-full border border-white/30 flex items-start justify-center p-1">
-            <div className="w-1 h-2 bg-white rounded-full animate-bounce" />
-          </div>
-        </div>
+        </motion.div>
       </div>
+
+      {/* Reference-Video Signature Scroll Bar: "Scroll down —— [mouse] —— to see projects" */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.45 }}
+        className="relative z-10 max-w-3xl mx-auto w-full px-6 flex items-center justify-center gap-4 sm:gap-6 text-xs text-neutral-400"
+      >
+        <span className="whitespace-nowrap">Scroll down</span>
+        <span className="h-px flex-1 max-w-[120px] bg-white/15" aria-hidden="true" />
+        <button
+          onClick={() => scrollToSection('work')}
+          aria-label="Scroll down to see projects"
+          className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1 hover:border-white transition-colors shrink-0"
+        >
+          <motion.span
+            animate={{ y: [0, 9, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-1 h-2 bg-white/80 rounded-full block"
+          />
+        </button>
+        <span className="h-px flex-1 max-w-[120px] bg-white/15" aria-hidden="true" />
+        <span className="whitespace-nowrap">to see projects</span>
+      </motion.div>
     </section>
   );
 }

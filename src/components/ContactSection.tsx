@@ -72,7 +72,7 @@ export default function ContactSection() {
             </a>
 
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/SUJAL__SONI/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between p-4 rounded-2xl bg-black/60 border border-white/10 hover:border-white/30 transition-all group"
